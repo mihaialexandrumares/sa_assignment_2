@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Behavioral Design Patterns</title>
+</head>
+<body>
+<h1>Behavioral Design Patterns Demo</h1>
+
+<h2>Place Order</h2>
+<form action="/order" method="post">
+    <p>
+        <label>Customer Name:</label>
+        <input type="text" name="customerName" required/>
+    </p>
+    <p>
+        <label>Amount:</label>
+        <input type="number" name="amount" step="0.01" required/>
+    </p>
+    <p>
+        <label>Payment Method:</label>
+        <select name="paymentMethod">
+            <option value="creditcard">Credit Card</option>
+            <option value="paypal">PayPal</option>
+        </select>
+    </p>
+    <button type="submit">Submit Order</button>
+</form>
+
+<div th:if="${not #lists.isEmpty(logs)}">
+    <h2>Execution Log</h2>
+    <pre th:each="log : ${logs}" th:text="${log}"></pre>
+</div>
+</body>
+</html>
